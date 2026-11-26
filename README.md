@@ -1,39 +1,63 @@
-# MentoraLMS - Sistema de Gestión de Aprendizaje
+# MentoraLMS — Sistema de Gestión de Aprendizaje
 
-Plataforma educativa para cursos online con gestión de estudiantes y administradores.
+Plataforma web educativa para la gestión de cursos online, evaluaciones, seguimiento de progreso y emisión de certificados, desarrollada con arquitectura modular en Laravel.
 
-## 🚀 Características
+## Características Principales
 
--   👨‍🎓 **Estudiantes**: Inscripción a cursos, progreso de lecciones, certificados
--   👨‍🏫 **Instructores**: Creación de cursos, módulos y lecciones
--   👨‍💼 **Administradores**: Gestión completa del sistema
+- **Autenticación y Control de Roles:** Gestión de acceso diferenciada para **Estudiantes**, **Instructores** y **Administradores**.
+- **Gestión Académica (Instructores):** Creación y administración de cursos, módulos, lecciones y evaluaciones.
+- **Experiencia de Aprendizaje (Estudiantes):** Inscripción a cursos, registro de avance lección por lección, rendición de evaluaciones y descarga de certificados al completar el 100 % del programa.
+- **Administración Global (Administradores):** Control completo de usuarios, catálogos, roles y configuración del sistema.
+- **Arquitectura Modular y Base de Datos Relacional:** Estructura desacoplada mediante módulos (`Modules/`) y esquema versionado con migraciones de Laravel.
 
-## 📋 Requisitos
+## Metodología SDD & IA
 
--   PHP 8.1+
--   MySQL 5.7+
--   Composer
--   Node.js & NPM
+El desarrollo y evolución de los módulos críticos se estructuró aplicando **Spec-Driven Development (SDD)** con apoyo de agentes de IA (**Claude** y **Gemini**):
 
-## ⚙️ Instalación
+- **Contexto del proyecto:** [`CLAUDE.md`](./CLAUDE.md)
+- **Especificaciones técnicas, casos borde y QA:** [`specs/progreso-y-certificados.md`](./specs/progreso-y-certificados.md)
 
-1. Clonar repositorio
-2. Instalar dependencias: `composer install`
-3. Copiar `.env.example` a `.env`
-4. Configurar base de datos en `.env`
-5. Importar `mentora_bd_v1.sql`
-6. Generar key: `php artisan key:generate`
-7. Iniciar servidor: `php artisan serve`
+## Tecnologías
 
-## 🔑 Accesos por Defecto
+- **Backend:** PHP 8.1+, Laravel 10 (Arquitectura Modular)
+- **Frontend:** Blade, Bootstrap 5, JavaScript / jQuery
+- **Base de Datos:** MySQL 5.7+ (Migraciones y Eloquent ORM)
 
--   **Admin**: admin@mentoralms.cl / admin.2025
--   **Estudiante**: estudiante@mentoralms.cl / estudiante.2025
--   **URL**: http://localhost:8000
+## Requisitos
 
-## 📦 Tecnologías
+- PHP 8.1+
+- MySQL 5.7+
+- Composer
+- Node.js & NPM
 
--   Laravel 10
--   MySQL
--   Bootstrap 5
--   jQuery
+## Instalación Local
+
+1. Clonar el repositorio:
+    ```bash
+    git clone [https://github.com/maximilianobetta22/MentoraLMS.git](https://github.com/maximilianobetta22/MentoraLMS.git)
+    cd MentoraLMS
+    ```
+2. Instalar dependencias de PHP y frontend:
+    ```bash
+    composer install
+    npm install
+    ```
+3. Configurar variables de entorno:
+    ```bash
+    cp .env.example .env
+    php artisan key:generate
+    ```
+4. Configura tus credenciales de base de datos en `.env` y ejecuta las migraciones (o importa `mentora_bd_v1.sql`):
+    ```bash
+    php artisan migrate
+    ```
+5. Iniciar el servidor local:
+    ```bash
+    php artisan serve
+    ```
+
+## Accesos de Prueba
+
+- **URL:** `http://localhost:8000`
+- **Administrador:** `admin@mentoralms.cl` / `admin.2025`
+- **Estudiante:** `estudiante@mentoralms.cl` / `estudiante.2025`
